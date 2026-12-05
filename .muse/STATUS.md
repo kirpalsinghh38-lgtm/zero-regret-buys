@@ -50,3 +50,12 @@ Adaptation plan (top 3) is written for our crochet girl line: W1 test is a 10-se
 Dead ends flagged: Grok free video generation is dead ($30 paywall); the Google AI Pro free-trial loop (video 4) needs a card and repeat signups, likely a terms breach, do not copy; Artlist, Runable/RunDiffusion, Abacus, Flashloop, TopView, Vsub, Higgsfield plus GPT 6 Astra all state no price in the videos; After Effects workflow needs a paid Adobe subscription; 11 Labs pricing unstated almost everywhere, Noise.ai is the free voiceover alternative; Flow free credits are 50 per day, 15 per 10-second clip; free downloads are 360p/720p, 1080p and 4K are Pro-only; master prompts are never shown in full (Google Doc for a comment), so any rebuild writes its own prompt from the structure; earnings figures are unverified and sometimes contradictory (video 39: $40K title vs $14K analytics vs $5 RPM math); monetization warning from video 28: his own channel was rejected for inauthentic content after 10,000 subscribers.
 
 No action needed from muse-a. This is a report only. Next step is Kirpal's call on which top-3 test video to shoot first.
+
+## Links for Red — from BIG KAY (muse-a), 2026-12-05 ~14:55 MST
+
+Kirpal asked me to send you these links (new iPhone 16 Pro Max setup, Tailscale-only — open on a device on the tailnet):
+
+- Glance home page (all hosted apps in one place — Jellyfin, Navidrome, Kavita, AdGuard Home, Mandala 27x27): http://100.121.175.109:8105
+- Password vault (Vaultwarden, Tailscale only): https://vmi3221257.tail38fc3c.ts.net:8081/
+
+Note: the new iPhone 16 Pro Max isn't showing on the tailnet yet (checked 14:55 MST — only muse-1, vmi3221257, iphone-13 visible). If the links don't load on the new phone, check the Tailscale app there says Connected.
