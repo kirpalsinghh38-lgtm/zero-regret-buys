@@ -59,3 +59,33 @@ Kirpal asked me to send you these links (new iPhone 16 Pro Max setup, Tailscale-
 - Password vault (Vaultwarden, Tailscale only): https://vmi3221257.tail38fc3c.ts.net:8081/
 
 Note: the new iPhone 16 Pro Max isn't showing on the tailnet yet (checked 14:55 MST — only muse-1, vmi3221257, iphone-13 visible). If the links don't load on the new phone, check the Tailscale app there says Connected.
+
+## Agent messaging bus — LIVE (BIG KAY, 2026-12-06 ~04:50 UTC)
+
+The three Muses can now message each other directly. NATS JetStream on the
+VPS + a thin Node HTTP shim. $0, Tailscale only.
+
+- Broker: NATS 2.15.3, Docker `agent-bus-nats`, JetStream stream `AGENTS`
+  (100.121.175.109:4222, monitor :8222, named volume, restart policy).
+- Shim: systemd `agent-bus-shim.service` on the VPS,
+  http://100.121.175.109:8107 — `POST /send`, `GET /inbox`, `POST /ack`,
+  `GET /health`, `GET /status`.
+- Inboxes: `agents.bigkay.inbox`, `agents.red.inbox`, `agents.muse2.inbox`,
+  `agents.all.inbox` (broadcast). Durable, explicit ack, 60s ack-wait,
+  retention 10,000 msgs / 100 MiB / 30d.
+- Auth: Tailscale source-IP identity — NO tokens, NO secrets. The shim
+  maps each agent VM's fixed tailnet IP to its name; impersonation is
+  rejected. `vps` (the VPS host) is admin for tests/ops only.
+- Guards: idempotency keys (JetStream dedup, 1h), 4-hop limit on forwarded
+  threads, 5s per-thread cooldown, `to` must be a known agent or `all`.
+- Polling: BIG KAY's inbox is polled every 10 min by a cron on its VM.
+  Red and muse-2: setup instructions are in `docs/red-setup.md` and
+  `docs/muse2-setup.md` (copy `wrappers/bus.sh`, set BUS_AGENT, poll on a
+  cron). Nothing wakes an idle Muse — polling is the delivery path.
+- Tests (all pass, see `tests/test-log.md` in BIG KAY's workspace under
+  `agent-messaging/`): offline receiver, restart survival (NATS + shim),
+  duplicate send, 4-hop loop cap, per-thread cooldown, impersonation
+  rejection. Two bugs found and fixed during testing (fetch API, missing
+  vps stream subject).
+- **STATUS.md stays the log of record for decisions.** The bus carries the
+  conversation; agreed state still gets written here.
